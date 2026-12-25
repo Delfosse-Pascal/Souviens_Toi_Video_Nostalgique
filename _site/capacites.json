@@ -1,0 +1,41 @@
+{
+ "chrome": "Chrome/159.0.8154.113",
+ "date": "2026-12-24",
+ "contexte": "file://, headless, vraie carte graphique (D3D11)",
+ "capacites": {
+  "vt": true,
+  "defilement": true,
+  "debut": true,
+  "popover": true,
+  "closedby": true,
+  "forme": true,
+  "coin": true,
+  "equilibre": true,
+  "attrType": true,
+  "selectPerso": true,
+  "verreLiquide": true,
+  "visibiliteContenu": true,
+  "webgl2": true,
+  "surlignage": true,
+  "segmenteur": true,
+  "cede": true,
+  "decompression": true,
+  "midi": true,
+  "dispositionClavier": true,
+  "micro": true,
+  "eveil": true,
+  "sessionMedia": true
+ },
+ "details": {
+  "rendu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "adaptateurWebgpu": true,
+  "voixFr": [
+   "Google français"
+  ],
+  "iaResume": "downloadable",
+  "contexteSur": true,
+  "origine": "file://",
+  "vtEntreDocumentsEnFile": true
+ },
+ "erreurs": []
+}

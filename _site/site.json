@@ -1,0 +1,21 @@
+{
+ "id": "Souviens_Toi_Video_Nostalgique",
+ "titre": "Diachrome · 126 souvenirs de 1976 à 2010",
+ "date": "2026-12-25",
+ "palette": "epices",
+ "medias": 388,
+ "types": [
+  "video",
+  "image",
+  "musique"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "cache de diapositive en carton crème de 36 px, fenêtre 9:16 vide au centre, qui penche et pivote selon la vitesse comme une photo tenue du bout des doigts",
+  "centre": "point de lampe crème de 6 px à double liseré nuit et crème, au milieu de la fenêtre, sur le point visé exact",
+  "couleur": "la fenêtre se teinte des deux couleurs dominantes du souvenir survolé ; au repos, ambre et piment du thème Épices",
+  "trainee": "poussière dans le faisceau : grains chauds qui dérivent vers le haut et s'éteignent (canvas, 90 grains au plus)",
+  "survol": "le cache quitte la souris, s'agrandit et vient encadrer la carte visée + étiquette « année, durée, âge que tu avais »",
+  "clic": "clac du projecteur : le cache tombe hors de l'écran, un neuf descend à sa place, 8 à 14 perforations de film s'envolent"
+ }
+}
