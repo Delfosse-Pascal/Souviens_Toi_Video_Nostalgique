@@ -82,7 +82,7 @@ function bandesA(sp, t, out) { // trame = t × cadence, interpolation linéaire
 }
 function chemin(p) { return R + p.split("/").map(encodeURIComponent).join("/"); }
 function affiche(s) { return R + "_site/miniatures/s-" + s.num + ".jpg"; }
-function media(s, k) { return chemin("Video_Souviens_Toi/Souviens_Toi_" + s.num + "/" + (s.album ? s.fichiers[k || 0] : "Souviens_Toi_" + s.num + "_01.mp4")); }
+function media(s, k) { return chemin(!s.album && s.fichiers[0] ? s.fichiers[0] : "Video_Souviens_Toi/Souviens_Toi_" + s.num + "/" + (s.album ? s.fichiers[k || 0] : "Souviens_Toi_" + s.num + "_01.mp4")); }
 function lien(l) { return R + "pages/" + (l.musique ? "ecoute.html#" + l.id : "souvenir-" + l.num + ".html"); }
 function duree(sec) { // même règle que duree_fr() de generer.py
   if (sec < 9.95) return String(Math.max(0.1, Math.floor(sec * 10 + 0.5) / 10)).replace(".", ",") + "\xa0s";

@@ -12,6 +12,7 @@ Le dépôt ne contient que les fichiers texte du site. Le site complet s'ouvre d
 |---|---|
 | `Video_Souviens_Toi/` | les 99 vidéos et les 276 images des albums |
 | `musique/` | 13 fichiers mp3, 2 h 06 min |
+| `_site/videos/` | 77 copies H.264 des vidéos en HEVC, un format dont Edge et Firefox ne montrent pas les images (refaites par `videos.py`) |
 | `_site/miniatures/` | les affiches des cartes et les bandes d'images du temps étiré (refaites par `souvenirs.py`, puis `planches.py`) |
 | `_site/spectres/` | le spectre des sons (refait par `generer.py`) |
 | `_site/tests/` | le banc de test et le contrôle des liens |
@@ -40,7 +41,7 @@ La musique s'ouvre dans une petite fenêtre, pour continuer quand on change de p
 
 ## Navigateur
 
-Le site est fait pour Chrome récent, essayé sur Chrome 159. Une capacité absente a un repli : sans WebGL2, le papier peint devient un motif fixe et le panier une rangée d'affiches ; sans fenêtre toujours visible, la vidéo passe en image dans l'image. Avec « réduire les animations », rien ne démarre seul. Les menus et l'icône viennent de fichiers distants ; hors ligne, une version écrite dans la page les remplace.
+Le site est fait pour Chrome ou Edge récents ; les 99 vidéos ont été essayées dans les deux (version 159). Une capacité absente a un repli : sans WebGL2, le papier peint devient un motif fixe et le panier une rangée d'affiches ; sans fenêtre toujours visible, la vidéo passe en image dans l'image. Avec « réduire les animations », rien ne démarre seul. Les menus et l'icône viennent de fichiers distants ; hors ligne, une version écrite dans la page les remplace.
 
 ## Les fichiers
 
@@ -50,6 +51,7 @@ Le site est fait pour Chrome récent, essayé sur Chrome 159. Une capacité abse
 | `_site/generer.py` | fabrique toutes les pages et calcule les contrastes |
 | `_site/catalogue.py` | titre, date et résumé de chaque souvenir |
 | `_site/souvenirs.py`, `medias.py`, `planches.py` | mesurent les médias, sans jamais les modifier |
+| `_site/videos.py` | fait une copie H.264 des vidéos en HEVC |
 | `_site/themes.py`, `couleurs.py` | les thèmes et le calcul des couleurs |
 | `_site/site.js`, `site.css`, `effets.js`, `pieces.css` | le socle : menus, curseur, console, thèmes, accueil |
 | `_site/lumiere.js` | le papier peint et la lumière (WebGL2) |
@@ -64,7 +66,7 @@ Depuis le dossier local complet, avec Python 3.12, Pillow et numpy :
 python -X utf8 _site/generer.py --sans-inscription
 ```
 
-`souvenirs.py`, `medias.py` et `planches.py` ne servent qu'après un changement dans les médias ; ils demandent ffmpeg.
+`souvenirs.py`, `medias.py`, `planches.py` et `videos.py` ne servent qu'après un changement dans les médias ; ils demandent ffmpeg, et `videos.py` une carte NVIDIA.
 
 ## Tests
 
@@ -74,4 +76,4 @@ Le banc reste dans le dossier local (`_site/tests/`). Il pilote Chrome sans fen�
 node _site/tests/garde.mjs --neuf socle modules liens
 ```
 
-Autres contrôles : `retouches`, `contraste`, `"optique 1/2"`, `"optique 2/2"`, `a11y`, `reduit`, `horsligne`, `capacites`, `perf`.
+Autres contrôles : `retouches`, `contraste`, `"optique 1/2"`, `"optique 2/2"`, `a11y`, `reduit`, `horsligne`, `capacites`, `perf`, `videos.mjs` (chaque vidéo montre-t-elle ses images ? `BANC_NAV=edge` pour Edge).

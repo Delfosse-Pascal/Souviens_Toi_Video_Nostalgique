@@ -485,9 +485,14 @@ def projecteur(m, R, suite=False):
         return f"""<div class="ecran ecran-album" data-i="{m["i"]}"><a class="ecran-image" href="{vue}" target="_blank" rel="noopener"><img src="{vue}" alt="{E(m["t"])}, image 1 sur {len(m["vues"])}" width="{m["w"]}" height="{m["h"]}"></a></div>
   <div class="ecran-commandes" hidden><button type="button" class="rond" data-album="-1" aria-label="Image précédente">←</button><button type="button" class="rond grand" data-album="jouer" aria-label="Projeter l’album">▶</button><button type="button" class="rond" data-album="1" aria-label="Image suivante">→</button><span class="ecran-temps" aria-live="polite">1 / {len(m["vues"])}</span></div>
   <ol class="planche" aria-label="Les {len(m["vues"])} images">{"".join(f'<li><a href="{R}{medias_rel(m, k)}" data-vue="{k}" aria-label="Image {k + 1}"{" aria-current=true" if not k else ""}><img src="{R}_site/miniatures/a-{m["num"]}-{k + 1:02d}.jpg" alt="" loading="lazy" decoding="async"></a></li>' for k in range(len(m["vues"])))}</ol>"""
-    return f"""<div class="ecran ecran-video" data-i="{m["i"]}"{' data-suite' if suite else ''}><video src="{R}{medias_rel(m, 0)}" poster="{R}_site/miniatures/s-{m["num"]}.jpg" preload="metadata" playsinline controls width="{m["w"]}" height="{m["h"]}"></video></div>
+    return f"""<div class="ecran ecran-video" data-i="{m["i"]}"{' data-suite' if suite else ''}><video src="{R}{copie(m) or medias_rel(m, 0)}" poster="{R}_site/miniatures/s-{m["num"]}.jpg" preload="metadata" playsinline controls width="{m["w"]}" height="{m["h"]}"></video></div>
   <div class="ecran-commandes" hidden><button type="button" class="rond grand" data-video="jouer" aria-label="Lire la vidéo">▶</button><button type="button" class="rond" data-video="muet" aria-label="Couper le son">♪</button><button type="button" class="rond" data-video="tele" aria-label="Petite télé : la vidéo dans une fenêtre toujours visible" hidden>▣</button><button type="button" class="rond" data-video="plein" aria-label="Plein écran">⛶</button><span class="ecran-temps">0:00 / {mmss(m["duree"])}</span></div>
   <div class="temps-etire" role="slider" tabindex="0" aria-label="Position dans la vidéo : le temps étiré" aria-valuemin="0" aria-valuemax="{m["duree"]:.0f}" aria-valuenow="0"><img src="{R}_site/miniatures/t-{m["num"]}.jpg" alt="" width="640" height="160"><i aria-hidden="true"></i></div>"""
+
+
+def copie(m):
+    """Copie H.264 d'une vidéo HEVC (videos.py) : Edge et Firefox ne montrent pas les images d'une HEVC."""
+    return f"_site/videos/{m['fichiers'][0]}" if m["type"] == "video" and os.path.isfile(os.path.join(SITE, "videos", m["fichiers"][0])) else ""
 
 
 def medias_rel(m, k):
@@ -691,7 +696,7 @@ window.POLICES = {j(POLICES)};
 """ + AMBIANCE_JS)
     musiques = [{"id": m["id"], "nom": m["titre"], "d": round(m["duree"], 2), "g": m["c"], "f": secteurs(m), "ips": m["ips"], "rel": m["rel"]} for m in mus]
     js = f"""/* Généré par generer.py : toute la collection. Une ligne = numéro, titre, année, décennie, résumé, album ?, durée, trois couleurs, place sur la carte, trois voisins, son, largeur, hauteur, instant de l'affiche, objets [n°, instant], fichiers d'un album. */
-window.SOUVENIRS = {j([[m["num"], m["t"], m["an"] or 0, m["dec"] or 0, m["texte"], int(m["type"] == "album"), round(m["duree"], 2), *m["c"], round(m["x"], 3), round(m["y"], 3), m["vois"], m.get("son", ""), m["w"], m["h"], m["affiche"], m["objets"], m["fichiers"] if m["type"] == "album" else []] for m in M])};
+window.SOUVENIRS = {j([[m["num"], m["t"], m["an"] or 0, m["dec"] or 0, m["texte"], int(m["type"] == "album"), round(m["duree"], 2), *m["c"], round(m["x"], 3), round(m["y"], 3), m["vois"], m.get("son", ""), m["w"], m["h"], m["affiche"], m["objets"], m["fichiers"] if m["type"] == "album" else [copie(m)] if copie(m) else []] for m in M])};
 window.OBJETS = {j(noms)};
 window.MUSIQUES = {j(musiques)};
 window.MODULES = {j(MODULES)};
